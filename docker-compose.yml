@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  server:
+    build: ./Server Folder
+    container_name: server_container
+    ports:
+      - "8000:8000"
+    volumes:
+      - servervol:/serverdata
+
+  client:
+    build: ./Client Folder
+    container_name: client_container
+    depends_on:
+      - server
+    volumes:
+      - clientvol:/clientdata
+
+volumes:
+  servervol:
+  clientvol:
